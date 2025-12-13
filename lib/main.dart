@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'screens/categories_screen.dart';
+import 'firebase_options.dart';
+import 'services/auth_service.dart';
 
-void main() {
-  runApp(MealApp());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
+
+  runApp(const MealApp());
 }
 
 class MealApp extends StatelessWidget {
