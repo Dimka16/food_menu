@@ -3,6 +3,8 @@ import '../services/api_service.dart';
 import '../models/meal_summary.dart';
 import '../widgets/meal_grid_item.dart';
 import 'meal_detail_screen.dart';
+import '../services/firebase_service.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 class MealsScreen extends StatefulWidget {
   final String category;
@@ -13,6 +15,9 @@ class MealsScreen extends StatefulWidget {
 }
 
 class _MealsScreenState extends State<MealsScreen> {
+  final FirebaseService firebaseService = FirebaseService();
+  final userId = FirebaseAuth.instance.currentUser!.uid;
+  Set<String> favoriteIds = {};
   final ApiService api = ApiService();
   List<MealSummary> meals = [];
   List<MealSummary> filtered = [];
@@ -23,6 +28,11 @@ class _MealsScreenState extends State<MealsScreen> {
   void initState() {
     super.initState();
     _loadMeals();
+    firebaseService.getFavorites(userId).listen((favList) {
+      setState(() {
+        favoriteIds = favList.map((e) => e.id).toSet();
+      });
+    });
   }
 
   Future<void> _loadMeals() async {
@@ -95,8 +105,18 @@ class _MealsScreenState extends State<MealsScreen> {
               final meal = filtered[i];
               return MealGridItem(
                 meal: meal,
+                isFavorite: favoriteIds.contains(meal.id),
                 onTap: () {
-                  Navigator.of(context).push(MaterialPageRoute(builder: (_) => MealDetailScreen(mealId: meal.id)));
+                  Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => MealDetailScreen(mealId: meal.id))
+                  );
+                },
+                onFavoriteToggle: () async {
+                  if (favoriteIds.contains(meal.id)) {
+                    await firebaseService.removeFavorite(userId, meal.id);
+                  } else {
+                    await firebaseService.addFavorite(userId, meal);
+                  }
                 },
               );
             },

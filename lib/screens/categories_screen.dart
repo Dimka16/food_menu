@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:homework2/screens/favorites_screen.dart';
 import '../services/api_service.dart';
 import '../models/category.dart';
 import '../widgets/category_card.dart';
@@ -62,6 +63,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
         title: Text('Categories'),
         actions: [
           IconButton(icon: Icon(Icons.casino), onPressed: _openRandomMeal, tooltip: 'Random recipe'),
+          IconButton(icon: Icon(Icons.favorite), onPressed: () {Navigator.of(context).push(MaterialPageRoute(builder: (_) => FavoritesScreen()));}, tooltip: 'Favorites',),
         ],
         bottom: PreferredSize(
           preferredSize: Size.fromHeight(56),

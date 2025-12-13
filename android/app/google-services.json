@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "527213831570",
+    "project_id": "meal-app-b85dd",
+    "storage_bucket": "meal-app-b85dd.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:527213831570:android:9cfe61922ae6b5cfbb0d4b",
+        "android_client_info": {
+          "package_name": "com.example.homework2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCr-q_2mRzSYKVv91QwaS2D0SjsY3V_Gx4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
